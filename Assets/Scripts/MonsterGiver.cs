@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class MonsterGiver : MonoBehaviour, IInteractable
@@ -13,6 +14,9 @@ public class MonsterGiver : MonoBehaviour, IInteractable
 
     public List<MonsterData> MonsterDatas = new List<MonsterData>();
     public List<MonsterData> SelectedMonsters = new List<MonsterData>();
+
+    public GameObject AllGood;
+    public Coroutine AllGoodRoutine;
 
     public void LoadGiver(GameArea gameArea)
     {
@@ -70,10 +74,26 @@ public class MonsterGiver : MonoBehaviour, IInteractable
         MonstersWereSelected = true;
     }
 
-    public void Interact()
+    public bool Interact()
     {
-        if (MonstersWereSelected) return;
+        if (MonstersWereSelected)
+        {
+            if(AllGoodRoutine == null)
+            {
+                AllGoodRoutine = StartCoroutine(AllGoodCoroutine());
+            }
+            return false;
+        }
         GameObject canvas = Instantiate(MonsterGiverCanvas_PRFB);
         canvas.GetComponentInChildren<MonsterDisplayerUIManager>().StartDisplayer(MonsterDatas, this);
+        return true;
+    }
+
+    public IEnumerator AllGoodCoroutine()
+    {
+        AllGood.SetActive(true);
+        yield return new WaitForSeconds(3);
+        AllGood.SetActive(false);
+        AllGoodRoutine = null;
     }
 }

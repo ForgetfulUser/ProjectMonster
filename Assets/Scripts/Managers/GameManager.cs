@@ -48,4 +48,9 @@ public class GameManager : MonoBehaviour
     {
         return SearchFilterSystem.FilterMonsterDatas(LoadedMonsters, searchParams);
     }
+
+    public void GoToFight()
+    {
+
+    }
 }

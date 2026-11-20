@@ -9,6 +9,7 @@ public class MonsterData
 
     public string MonsterID;
     public Sprite Sprite;
+    public MonsterObject MonsterObject;
     public RarityType MonsterRarity = RarityType.Common;
     public MonsterType MonsterType1;
     public MonsterType MonsterType2;
@@ -43,5 +44,7 @@ public class MonsterData
         }
         string spritePath = "Sprites/Monsters/" + Name;
         Sprite = Resources.Load<Sprite>(spritePath);
+        string objectPath = "Prefabs/Monsters/" + Name;
+        MonsterObject = Resources.Load<MonsterObject>(objectPath);
     }
 }

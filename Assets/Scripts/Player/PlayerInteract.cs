@@ -9,7 +9,7 @@ public class PlayerInteract : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.E) && Interactable != null && PlayerController.enabled)
         {
-            Interactable.Interact();
+            if (Interactable.Interact() == false) return;
             PlayerController.enabled = false;
             Cursor.lockState = CursorLockMode.None;
         }
